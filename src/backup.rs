@@ -168,6 +168,11 @@ impl Drop for Backup {
 }
 
 #[allow(clippy::disallowed_methods)]
+fn get_permissions_from_path(path: &Path) -> Result<Permissions> {
+    path.metadata().map(|metadata| metadata.permissions())
+}
+
+#[allow(clippy::disallowed_methods)]
 fn get_mtime(path: &Path) -> Result<SystemTime> {
     path.metadata().and_then(|metadata| metadata.modified())
 }
@@ -216,11 +221,6 @@ fn sibling_tempfile(path: &Path) -> Result<NamedTempFile> {
         .prefix(&prefix)
         .suffix(&suffix)
         .tempfile_in(parent)
-}
-
-#[allow(clippy::disallowed_methods)]
-fn get_permissions_from_path(path: &Path) -> Result<Permissions> {
-    path.metadata().map(|metadata| metadata.permissions())
 }
 
 #[allow(clippy::disallowed_methods)]
